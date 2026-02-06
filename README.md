@@ -18,7 +18,7 @@ Ask Claude to create flashcards, search your collection, manage decks — all th
 | `get_notes_info` | Get details of specific notes |
 | `store_media` | Store images/audio in Anki's media collection |
 
-## Prerequisites
+## Setup
 
 ### 1. Install Anki
 
@@ -28,71 +28,43 @@ Download from [apps.ankiweb.net](https://apps.ankiweb.net/).
 
 In Anki: **Tools → Add-ons → Get Add-ons...** → paste code `2055492159` → restart Anki.
 
-This runs a local API on `localhost:8765` that the MCP server talks to.
-
 > **Anki must be running** whenever you want Claude to use these tools.
 
-### 3. Install uv
+### 3. Paste to Claude
 
-[uv](https://docs.astral.sh/uv/) manages the Python environment automatically — no global installs needed.
-
-```bash
-# macOS / Linux
-curl -LsSf https://astral.sh/uv/install.sh | sh
-
-# Windows
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-```
-
-## Setup
-
-### Claude Desktop
-
-Add to your Claude Desktop config file:
-
-- **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
-- **Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
-
-```json
-{
-  "mcpServers": {
-    "anki": {
-      "command": "uv",
-      "args": ["--directory", "/ABSOLUTE/PATH/TO/anki-mcp-server", "run", "anki_mcp_server.py"]
-    }
-  }
-}
-```
-
-Replace `/ABSOLUTE/PATH/TO/anki-mcp-server` with the actual path where you cloned this repo.
-
-Restart Claude Desktop. You should see the Anki tools available.
-
-### Claude Code (CLI)
-
-Run this in your terminal:
-
-```bash
-claude mcp add -s user anki -- uv --directory /ABSOLUTE/PATH/TO/anki-mcp-server run anki_mcp_server.py
-```
-
-Replace `/ABSOLUTE/PATH/TO/anki-mcp-server` with the actual path where you cloned this repo.
-
-<!-- PASTE-TO-CLAUDE-CODE-START -->
-
-#### Paste this into Claude Code
-
-> Copy the block below and paste it into a Claude Code session. Claude will set up the MCP server for you.
+Copy the block below and paste it to Claude (Desktop or Code). It will handle the rest — installing dependencies, cloning the repo, and configuring the MCP server.
 
 ```
-Add the anki-mcp-server as a user-scoped MCP server. Run this command:
+Set up the anki-mcp-server MCP server for me. Here's what to do:
 
-claude mcp add -s user anki -- uv --directory /ABSOLUTE/PATH/TO/anki-mcp-server run anki_mcp_server.py
+1. Check if `uv` is installed by running `uv --version`. If not installed, install it:
+   - macOS/Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`
+   - Windows: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
 
-Replace /ABSOLUTE/PATH/TO/anki-mcp-server with the directory where the user cloned this repo. Ask them for the path if you don't know it. Then verify it was added with `claude mcp list`.
+2. Clone the repo to a permanent location:
+   `git clone https://github.com/andrew-roci/anki-mcp-server.git ~/Development/anki-mcp-server`
+   (If the directory already exists, skip this step.)
+
+3. Configure this MCP server:
+
+   For Claude Code — run:
+   `claude mcp add -s user anki -- uv --directory ~/Development/anki-mcp-server run anki_mcp_server.py`
+
+   For Claude Desktop — add to the config file
+   (macOS: ~/Library/Application Support/Claude/claude_desktop_config.json,
+    Windows: %APPDATA%\Claude\claude_desktop_config.json):
+   {
+     "mcpServers": {
+       "anki": {
+         "command": "uv",
+         "args": ["--directory", "/ABSOLUTE/PATH/TO/anki-mcp-server", "run", "anki_mcp_server.py"]
+       }
+     }
+   }
+   Replace /ABSOLUTE/PATH/TO/anki-mcp-server with the actual absolute path to the cloned repo.
+
+4. Verify the setup works by listing my Anki decks.
 ```
-
-<!-- PASTE-TO-CLAUDE-CODE-END -->
 
 ## Usage examples
 
