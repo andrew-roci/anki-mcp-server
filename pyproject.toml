@@ -1,0 +1,13 @@
+[project]
+name = "anki-mcp-server"
+version = "0.1.0"
+description = "MCP server wrapping AnkiConnect for Claude Desktop"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp",
+    "httpx",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
