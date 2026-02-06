@@ -41,8 +41,9 @@ Set up the anki-mcp-server MCP server for me. Here's what to do:
    - macOS/Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`
    - Windows: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
 
-2. Clone the repo to a permanent location:
-   `git clone https://github.com/andrew-roci/anki-mcp-server.git ~/Development/anki-mcp-server`
+2. Ask me where I'd like to clone the repo (e.g. ~/Development, ~/Projects, ~/.local/share, etc.).
+   Then clone it there:
+   `git clone https://github.com/andrew-roci/anki-mcp-server.git <chosen-directory>/anki-mcp-server`
    (If the directory already exists, skip this step.)
 
 3. Configure this MCP server:
