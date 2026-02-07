@@ -4,20 +4,6 @@ A lightweight MCP server that gives Claude (Desktop and Code) direct access to y
 
 Ask Claude to create flashcards, search your collection, manage decks — all through natural conversation.
 
-## Tools
-
-| Tool | Description |
-|------|-------------|
-| `add_note` | Create a single flashcard |
-| `add_notes` | Batch create multiple flashcards |
-| `create_deck` | Create a new deck |
-| `list_decks` | List all deck names |
-| `list_models` | List all note types (Basic, Cloze, etc.) |
-| `get_model_fields` | Get field names for a note type |
-| `find_notes` | Search notes with Anki query syntax |
-| `get_notes_info` | Get details of specific notes |
-| `store_media` | Store images/audio in Anki's media collection |
-
 ## Setup
 
 ### 1. Install Anki
